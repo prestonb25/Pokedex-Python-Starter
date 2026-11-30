@@ -28,12 +28,24 @@ print(data[0])
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 
 def pokemon_names(language="english"):
+    if language not in ("english", "japanese", "chinese", "french"):
+        print("Invalid language. Using English.")
+        language = "english"
+
     for pokemon in data:
         print(pokemon["name"][language])
 
+
 pokemon_names(input("Choose a language (english, japanese, chinese, french): ").lower())
+
 search = input("Search for a Pokemon name: ").lower()
+found = False
+
 for pokemon in data:
     name = pokemon["name"]["english"]
     if search in name.lower():
         print(name)
+        found = True
+
+if not found:
+    print("No Pokemon found.")
