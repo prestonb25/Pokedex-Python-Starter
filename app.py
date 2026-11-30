@@ -32,3 +32,8 @@ def pokemon_names(language="english"):
         print(pokemon["name"][language])
 
 pokemon_names(input("Choose a language (english, japanese, chinese, french): ").lower())
+search = input("Search for a Pokemon name: ").lower()
+for pokemon in data:
+    name = pokemon["name"]["english"]
+    if search in name.lower():
+        print(name)
