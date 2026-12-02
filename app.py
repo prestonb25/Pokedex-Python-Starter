@@ -45,7 +45,8 @@ for pokemon in data:
     name = pokemon["name"]["english"]
     if search in name.lower():
         print(name)
-        found = True
+        found = True 
 
 if not found:
     print("No Pokemon found.")
+
