@@ -73,6 +73,6 @@ print(max_title, max_episodes)
 
 for anime in anime_list:
         for genre in anime["genres"]:
-            if genre="comedy"
-            print(anime_genre)
-            
+            if genre=="comedy"
+            print(anime["title"])
+            break 
