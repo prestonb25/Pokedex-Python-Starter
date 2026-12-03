@@ -71,3 +71,8 @@ print(max_title, max_episodes)
 # Print the title of every anime that has the genre "Comedy".
 # ------------------------------------------------------------
 
+for anime in anime_list:
+        for genre in anime["genres"]:
+            if genre="comedy"
+            print(anime_genre)
+            
