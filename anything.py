@@ -28,7 +28,7 @@ print("Number of anime:", count)
 # Calculate and print the average score of all the anime
 # in the list. Round the answer to 2 decimal places.
 # ------------------------------------------------------------
-
+ 
 
 
 
