@@ -28,8 +28,19 @@ print("Number of anime:", count)
 # Calculate and print the average score of all the anime
 # in the list. Round the answer to 2 decimal places.
 # ------------------------------------------------------------
- 
+import json
 
+with open("Jikan.json", "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+anime_list = data["data"]
+
+total = 0
+for anime in anime_list:
+    total += anime["score"]
+
+average = total / len(anime_list)
+print(round(average, 2))
 
 
 # ------------------------------------------------------------
@@ -40,7 +51,16 @@ print("Number of anime:", count)
 # anime have a number?
 # ------------------------------------------------------------
 
+max_episodes = 0
+max_title = ""
 
+for anime in anime_list:
+  if anime["episodes"] is not None:
+    if anime["episodes"] > max_episodes:
+      max_episodes = anime["episodes"]
+      max_title = anime["title"]
+
+print(max_title, max_episodes)
 
 
 # ------------------------------------------------------------
@@ -50,3 +70,8 @@ print("Number of anime:", count)
 # Print the title of every anime that has the genre "Comedy".
 # ------------------------------------------------------------
 
+for anime in anime_list:
+        for genre in anime["genres"]:
+            if genre=="comedy"
+            print(anime["title"])
+            break 
