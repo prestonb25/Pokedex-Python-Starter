@@ -149,20 +149,34 @@ data = [
 # Hint: look closely at the "weight" values. Does every item
 # have a weight? What type of data is weight stored as?
 # ------------------------------------------------------------
-def weight_checker(data):
-    weight=0
-    for i in data:
-        for item in i["items"]:
-            weight += i["weight"]
-    avg = weight/len(data)
-    print(round(avg,2))
-weight_checker(data)
+# def weight_checker(data):
+#     weight=0
+#     for i in data:
+#         for item in i["items"]:
+#             weight += i["weight"]
+#     avg = weight/len(data)
+#     print(round(avg,2))
+# weight_checker(data)
 # ------------------------------------------------------------
 # Q3. Finding the maximum
 # Print the sku of the most expensive item, its price, and the
 # name of the order it belongs to.
 # ------------------------------------------------------------
 
+def maximum_sku(data):
+    maximum=0
+    max=[]
+    for i in data:
+        for item in i["items"]:
+            maximum_1 = item["price"]
+            try:
+                if maximum_1 > maximum:
+                    maximum = maximum_1
+                    max = i["sku"]
+            except TypeError:
+                pass
+    print(max)
+maximum_sku(data)
 
 
 
