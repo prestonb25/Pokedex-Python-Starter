@@ -1,88 +1,83 @@
-import argparse
 import json
-from pathlib import Path
 
-folder = Path(__file__).parent
+pokedex = open("./pokedex.json", encoding="utf8")
+data = json.load(pokedex)
+print(data[0])
 
-with (folder / "pokedex.json").open(encoding="utf8") as file:
-    data = json.load(file)
-
-try:
-    with (folder / "moves.json").open(encoding="utf8") as file:
-        moves = json.load(file)
-except FileNotFoundError:
-    moves = []
-
-if isinstance(moves, dict):
-    moves = moves.get("moves", [])
-
-if isinstance(data, list):
-    pokemon = data
-elif isinstance(data, dict):
-    pokemon = data.get("pokemon") or data.get("pokedex") or data.get("data") or data
-else:
-    pokemon = []
+moves_file = open("./moves.json", encoding="utf8")
+moves = json.load(moves_file)
 
 
-def name(item):
-    if isinstance(item, dict):
-        return str(item.get("name", item.get("Name", "Unknown")))
-    return str(item)
+def print_all_names():
+    for pokemon in data:
+        print(pokemon["name"]["english"])
 
 
-def print_item(item):
-    if isinstance(item, dict):
-        for key, value in item.items():
-            print(f"{key.replace('_', ' ').title()}: {value}")
+def print_names_in_language():
+    language = input("Choose a language (english, japanese, chinese, french): ").lower()
+    if language not in data[0]["name"]:
+        print("That language is not available.")
+        return
+    for pokemon in data:
+        print(pokemon["name"][language])
+
+
+def find_by_type(type_name):
+    results = []
+    for pokemon in data:
+        if type_name.lower() in [t.lower() for t in pokemon["type"]]:
+            results.append(pokemon)
+    if len(results) == 0:
+        print("No pokemon found with the type", type_name)
+    return results
+
+
+def find_by_name(search):
+    results = []
+    for pokemon in data:
+        if search.lower() in pokemon["name"]["english"].lower():
+            results.append(pokemon)
+    if len(results) == 0:
+        print("No pokemon found matching", search)
+    return results
+
+
+def show_moves_for_pokemon(pokemon_name):
+    matches = find_by_name(pokemon_name)
+    if len(matches) == 0:
+        return
+    pokemon = matches[0]
+    print(pokemon["name"]["english"], "is", "/".join(pokemon["type"]))
+    for move in moves:
+        if move["type"] in pokemon["type"]:
+            print(move["type"], "-", move["ename"])
+
+
+while True:
+    print("\n1. Print all names")
+    print("2. Print names in a language")
+    print("3. Search by type")
+    print("4. Search by name")
+    print("5. Show moves for a pokemon")
+    print("6. Quit")
+    choice = input("Pick an option: ")
+
+    if choice == "1":
+        print_all_names()
+    elif choice == "2":
+        print_names_in_language()
+    elif choice == "3":
+        found = find_by_type(input("Type: "))
+        for p in found:
+            print(p["name"]["english"])
+    elif choice == "4":
+        found = find_by_name(input("Name: "))
+        for p in found:
+            print(p["name"]["english"])
+    elif choice == "5":
+        show_moves_for_pokemon(input("Pokemon name: "))
+    elif choice == "6":
+        break
     else:
-        print(item)
+        print("Invalid choice.")
 
-
-import sys
-
-if len(sys.argv) > 1:
-    command = sys.argv[1].lower()
-else:
-    command = None
-
-if command == "list":
-    limit = None
-    if len(sys.argv) > 2:
-        try:
-            limit = int(sys.argv[2])
-        except ValueError:
-            pass
-    entries = pokemon[:max(0, limit)] if limit is not None else pokemon
-    for i, item in enumerate(entries, 1):
-        print(f"{item.get('id', i) if isinstance(item, dict) else i:>4}  {name(item)}")
-
-elif command in ("search", "show"):
-    query = " ".join(sys.argv[2:]).lower()
-    matches = [
-        item for item in pokemon
-        if query in name(item).lower()
-        or isinstance(item, dict) and query in str(item.get("id", "")).lower()
-    ]
-
-    for i, item in enumerate(matches, 1):
-        if command == "show":
-            print_item(item)
-        else:
-            print(name(item))
-
-elif command == "moves":
-    query = " ".join(sys.argv[2:]).lower()
-    matches = [
-        move for move in moves
-        if query in (move.lower() if isinstance(move, str) else json.dumps(move).lower())
-    ] if isinstance(moves, list) else []
-
-    for move in matches:
-        print_item(move)
-
-else:
-    print("Usage:")
-    print("  app.py list [limit]")
-    print("  app.py search <query>")
-    print("  app.py show <query>")
-    print("  app.py moves <query>")
